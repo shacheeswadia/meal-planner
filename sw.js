@@ -1,10 +1,10 @@
 /* Offline support: the app's own files come from the network when online (so updates show
    straight away) and from this cache when offline. Fonts are cached after first use.
    Google sign-in and Drive requests are never cached. */
-const CACHE = 'meal-planner-v1';
+const CACHE = 'meal-planner-v2';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png', './icons/favicon-32.png'];
+  './icon-192.png', './icon-512.png', './icon-maskable-512.png',
+  './apple-touch-icon.png', './favicon-32.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

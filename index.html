@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-title" content="Meals">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap">
@@ -368,7 +368,7 @@ const setDay=(d,entries)=>write('days',d,entries.length?{date:d,entries}:null);
    which only this app can see. A readable "Meal Planner log" Google Sheet is also kept up to date in
    your Drive. Sign-in uses Google's own sign-in window; the app never sees your password. */
 const Sync=(function(){
-  const CID=((window.MEAL_PLANNER_CONFIG||{}).googleClientId||'').trim();
+  const CID=((window.MEAL_PLANNER_CONFIG||window.APP_CONFIG||{}).googleClientId||'').trim();
   const SCOPE='https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/drive.file';
   const FILE='meal-planner-data.json', LOG='Meal Planner log';
   const K={on:'mp.drive.on',tok:'mp.drive.token',file:'mp.drive.fileId',sheet:'mp.drive.sheetId',last:'mp.drive.lastSync',hash:'mp.drive.lastHash',log:'mp.drive.logAt'};
