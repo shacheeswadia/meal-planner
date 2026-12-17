@@ -1,7 +1,5 @@
-/* Meal Planner settings.
-   To turn on Google Drive sync, paste your Google OAuth Client ID between the quotes below.
-   You can reuse the same Client ID as your Activity Planner: it works for any app on
-   https://shacheeswadia.github.io. Leave it empty to keep data on each device only. */
-window.MEAL_PLANNER_CONFIG = {
-  googleClientId: ''
+/* Google "Client ID" that switches on Google Drive backup.
+   Leave it empty and the app still works, saving on this device only. */
+window.APP_CONFIG = {
+  googleClientId: '258790249955-23qll868pe1u8q7i259djg0dmlfkadoj.apps.googleusercontent.com'
 };
